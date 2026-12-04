@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dra. Jhoana Sánchez Ruiz · Retina</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=BBH+Bogle&family=Faustina:ital,wght@0,300..800;1,300..800&family=Google+Sans:ital,opsz,wght@0,17..18,400..700;1,17..18,400..700&family=Liter&family=PT+Serif:ital,wght@0,400;0,700;1,400;1,700&family=Roboto:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--night:#061a33;--navy:#0a2a4f;--blue:#0f4c81;--cyan:#5fd4ff;--glow:rgba(95,212,255,.55);
+--bg:light-dark(#eceff1,#08182c);--surf:light-dark(#ffffff,#0d223d);--ink:light-dark(#0a2342,#e6f2fa);--mut:light-dark(#4e6784,#9fb7cc);--line:light-dark(#cfe2ef,#1d3a5c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{margin:0;background:#e6e9ee;color:var(--ink);font:17px/1.6 'Google Sans',Roboto,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.04;text-wrap:balance;margin:0 0 .5em;letter-spacing:-.02em}
+h1{font-size:clamp(42px,6.2vw,80px);font-weight:800}
+h2{font-size:clamp(30px,4vw,48px);font-weight:800}
+h3{font-size:19px;font-weight:700;line-height:1.25}
+p{margin:0 0 1em;max-width:62ch}
+a{color:inherit}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding:clamp(56px,7vw,110px) max(5vw,16px)}
+.lab{display:inline-flex;align-items:center;gap:10px;font-size:14px;font-weight:700;color:var(--blue);margin-bottom:14px}
+.lab::before{content:"";width:22px;height:2px;background:currentColor;box-shadow:0 0 10px currentColor}
+.dark{background:var(--night);color:#eaf5fb}.dark .lab{color:var(--cyan)}.dark p{color:#b9cde0}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 26px;border-radius:14px;background:var(--cyan);color:var(--night);font-weight:700;text-decoration:none;font-size:16px;white-space:nowrap;box-shadow:0 0 0 1px rgba(95,212,255,.6),0 10px 30px -8px var(--glow);transition:transform .2s,box-shadow .2s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 0 0 1px var(--cyan),0 14px 40px -6px var(--glow)}
+.btn.ghost{background:rgba(255,255,255,.06);color:#fff;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.35)}
+.btn.solid{background:var(--blue);color:#fff;box-shadow:0 10px 30px -12px rgba(15,76,129,.7)}
+.btn svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:2}
+a:focus-visible{outline:3px solid var(--cyan);outline-offset:3px;border-radius:10px}
+/* nav */
+header{position:fixed;inset:0 0 auto;z-index:9;transition:background .3s}
+header.solid{background:rgba(6,26,51,.88);backdrop-filter:blur(12px);border-bottom:1px solid rgba(95,212,255,.18)}
+.nav{max-width:1340px;margin:0 auto;display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:12px max(4vw,16px);color:#fff}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;margin-right:auto;line-height:1.15}
+.logo svg{width:36px;height:36px;flex:none}
+.logo b{font-weight:800;font-size:16px;display:block}.logo small{font-size:12.5px;color:#9fc3dc}
+nav{display:flex;gap:2px;flex-wrap:wrap;align-items:center}
+nav a{text-decoration:none;padding:10px 13px;border-radius:10px;font-size:15px;font-weight:600;color:#cfe3f1}
+nav a:hover{color:#fff;background:rgba(95,212,255,.12)}
+nav .btn{min-height:42px;padding:0 16px;font-size:15px;color:var(--night)}
+nav .btn:hover{background:var(--cyan);color:var(--night)}
+/* hero */
+.hero{position:relative;overflow:hidden;background:linear-gradient(90deg,rgba(6,26,51,.55) 0%,rgba(6,26,51,.72) 45%,rgba(6,26,51,.9) 100%),linear-gradient(0deg,var(--night) 0%,rgba(6,26,51,0) 30%),linear-gradient(rgba(15,76,129,.55),rgba(15,76,129,.55)),url(fotos/fondo-miradas.webp) center/cover no-repeat,var(--night);background-blend-mode:normal,normal,color,normal,normal;color:#fff;padding:clamp(110px,12vw,150px) max(5vw,16px) 0}
+.net{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.hero .wrap{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(28px,5vw,80px);align-items:center;padding-bottom:clamp(48px,6vw,90px)}
+.who{position:relative;width:100%;max-width:520px;justify-self:center}
+.blob{position:relative;aspect-ratio:1/1.12;border-radius:58% 42% 48% 52% / 52% 46% 54% 48%;overflow:hidden;background:radial-gradient(90% 80% at 50% 28%,#ffffff 0%,#e4e9ef 50%,#b9c4d0 100%);box-shadow:0 40px 80px -30px rgba(0,0,0,.45),0 0 0 1px rgba(255,255,255,.35),0 0 60px -10px rgba(200,215,230,.25)}
+.blob img{position:absolute;left:50%;bottom:0;width:108%;max-width:none;transform:translateX(-48%);-webkit-mask-image:none;mask-image:none}
+.name{font-family:'PT Serif',Georgia,serif;font-weight:700;font-size:clamp(46px,6.4vw,84px);line-height:1;letter-spacing:-.01em;margin:0 0 22px}
+.name em{display:block;font-style:italic;font-weight:600;font-size:.78em;margin-top:6px;background:linear-gradient(90deg,#ffffff 0%,#9fe6ff 55%,#5fd4ff 100%);-webkit-background-clip:text;background-clip:text;color:transparent;padding-bottom:.08em}
+.roles{list-style:none;padding:0;margin:0 0 30px;display:flex;flex-wrap:wrap;gap:6px 0;font-weight:700;font-size:clamp(16px,1.6vw,19px);color:#b9cde0}
+.roles li{display:flex;align-items:center}
+.roles li+li::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--cyan);box-shadow:0 0 8px var(--cyan);margin:0 14px}
+.hi{font-family:inherit;font-weight:500;font-size:clamp(28px,3vw,38px);letter-spacing:-.02em;margin:0 0 12px;color:#fff}
+.hero .lead{font-size:clamp(17px,1.5vw,20px);line-height:1.75;color:#c4d8e8;max-width:46ch}
+.acts{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px}
+.btn.pill{border-radius:999px;min-height:58px;padding:0 30px;font-size:17px}
+.btn.pill:not(.ghost){background:linear-gradient(90deg,#0f4c81,#2a86c4 55%,#5fd4ff);color:#fff;box-shadow:0 0 0 1px rgba(95,212,255,.5),0 14px 36px -10px var(--glow)}
+.icons{position:relative;max-width:1240px;margin-inline:auto;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid rgba(95,212,255,.25);margin-top:-1px;z-index:3}
+.icons div{padding:24px 16px 30px;text-align:center;border-right:1px solid rgba(95,212,255,.18);font-weight:700;font-size:15px;line-height:1.3}
+.icons div:last-child{border-right:0}
+.icons svg{width:44px;height:44px;stroke:#dff6ff;fill:none;stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round;display:block;margin:0 auto 12px;filter:drop-shadow(0 0 6px rgba(95,212,255,.6))}
+.icons small{display:block;font-weight:500;color:#9fc3dc;font-size:13.5px;margin-top:2px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn{transition:none}}
+body::before{content:"";position:fixed;inset:0;z-index:-2;pointer-events:none;background:radial-gradient(45% 40% at 8% 12%,rgba(10,42,79,.3),transparent 70%),radial-gradient(40% 45% at 92% 30%,rgba(10,42,79,.26),transparent 70%),radial-gradient(50% 40% at 70% 95%,rgba(15,76,129,.22),transparent 70%),radial-gradient(35% 35% at 25% 75%,rgba(120,130,145,.22),transparent 70%),radial-gradient(40% 35% at 55% 45%,rgba(255,255,255,.7),transparent 70%),#e6e9ee}
+body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%201400%20900%22%20preserveAspectRatio%3D%22none%22%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22%230a2342%22%20stroke-opacity%3D%22.09%22%20stroke-width%3D%221.3%22%3E%3Cpath%20d%3D%22M-50%20140C350%2060%20800%2040%201450%20180%22/%3E%3Cpath%20d%3D%22M-50%20760C300%20700%20700%20820%201450%20640%22/%3E%3Cpath%20d%3D%22M-50%20860C500%20800%201000%20880%201450%20820%22/%3E%3Cpath%20d%3D%22M880%20-20C820%20260%20920%20560%201120%20920%22/%3E%3Cpath%20d%3D%22M1280%20-20C1200%20300%201290%20600%201430%20920%22/%3E%3Cpath%20d%3D%22M220%20-20C300%20300%20180%20620%20320%20920%22/%3E%3C/g%3E%3C/svg%3E") center/100% 100% no-repeat}
+h2{font-family:'Google Sans',Roboto,sans-serif;font-weight:700;letter-spacing:-.02em}
+.burger{display:none;width:46px;height:46px;border:0;border-radius:12px;background:rgba(255,255,255,.1);cursor:pointer;flex-direction:column;justify-content:center;align-items:center;gap:5px;padding:0}
+.burger span{display:block;width:22px;height:2px;border-radius:2px;background:#fff;transition:transform .25s,opacity .25s}
+.burger:focus-visible{outline:3px solid var(--cyan);outline-offset:2px}
+header.open .burger span:nth-child(1){transform:translateY(7px) rotate(45deg)}header.open .burger span:nth-child(2){opacity:0}header.open .burger span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+@media(max-width:860px){.burger{display:flex}.nav{flex-wrap:wrap}
+nav{display:none;width:100%;flex-direction:column;align-items:stretch;gap:2px;padding:8px 0 14px}
+header.open nav{display:flex}header.open{background:rgba(6,26,51,.97);backdrop-filter:blur(12px)}
+nav a{padding:14px 12px;font-size:17px;border-bottom:1px solid rgba(95,212,255,.12);border-radius:0}
+nav .btn{margin-top:10px;min-height:50px;border-radius:14px;border-bottom:0}}
+.revhead{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:18px}
+.score{display:inline-flex;align-items:center;gap:12px;padding:10px 18px 10px 12px;border-radius:999px;background:rgba(255,255,255,.07);border:1px solid rgba(95,212,255,.25);color:#fff;text-decoration:none}
+.score b{font-size:28px;line-height:1;font-weight:700}.score span{display:flex;flex-direction:column;font-size:13px;color:#b9cde0;line-height:1.3}.score i{font-style:normal;color:#ffc94d;letter-spacing:2px;font-size:14px}
+.revs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:8px}
+.rev{margin:0;padding:28px;border-radius:22px;background:rgba(255,255,255,.06);border:1px solid rgba(95,212,255,.16);display:flex;flex-direction:column;gap:16px}
+.rev .stars{color:#ffc94d;letter-spacing:3px;font-size:15px}
+.rev blockquote{margin:0;font-size:17px;line-height:1.6;color:#e6f2fa;flex:1}
+.rev figcaption{display:grid;grid-template-columns:auto 1fr;column-gap:12px;align-items:center;font-weight:700;color:#fff;font-size:15px}
+.rev figcaption small{grid-column:2;font-weight:400;color:#9fb7cc;font-size:13px}
+.rev .av{grid-row:span 2;width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,var(--blue),var(--cyan));font-size:14px;color:#fff}
+@media(max-width:860px){.revs{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:82%;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:10px;margin-inline:calc(-1*max(5vw,16px));padding-inline:max(5vw,16px);scroll-padding-inline:max(5vw,16px)}.rev{scroll-snap-align:start}}
+/* placeholders */
+.ph{position:relative;display:grid;place-items:center;text-align:center;padding:20px;border-radius:22px;border:1.5px dashed rgba(95,212,255,.6);background:radial-gradient(80% 80% at 50% 30%,rgba(95,212,255,.18),transparent 70%),linear-gradient(160deg,#0f4c81,#061a33);color:#eaf5fb;font-size:14px;line-height:1.4;min-height:220px}
+.ph svg{width:36px;height:36px;stroke:var(--cyan);fill:none;stroke-width:1.5;display:block;margin:0 auto 10px;filter:drop-shadow(0 0 6px rgba(95,212,255,.6))}
+.ph b{display:block;font-size:15px;margin-bottom:4px}
+.ph em{font-style:normal;color:#a9c6dc;font-size:13px;display:block;max-width:34ch;margin:0 auto}
+.pic{width:100%;height:100%;object-fit:cover;display:block;border-radius:22px;box-shadow:0 20px 40px -26px rgba(10,35,66,.5)}
+.svc .pic.big{grid-column:span 7;height:340px}.svc .pic.mid{grid-column:span 5;height:340px}
+.conds-pic{height:380px}.gal .sq{aspect-ratio:1/1;height:auto}.side-pic{min-height:240px;max-height:340px}
+.dark .tile{background:linear-gradient(170deg,rgba(15,76,129,.45),rgba(10,42,79,.25));border:1px solid rgba(95,212,255,.22);box-shadow:none}
+.dark .tile svg{stroke:var(--cyan)}.dark .tile p{color:#b9cde0}.dark .pic{box-shadow:0 20px 40px -20px rgba(0,0,0,.6)}
+/* services */
+.head{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap;margin-bottom:36px}
+.head p{margin:0}
+.svc{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:16px}
+.tile{position:relative;grid-column:span 3;background:var(--surf);border:1px solid var(--line);box-shadow:0 18px 40px -28px rgba(10,35,66,.35);border-radius:22px;padding:26px;display:flex;flex-direction:column;gap:14px;overflow:hidden}
+.tile::before{content:"";position:absolute;left:24px;right:24px;top:0;height:1px;background:linear-gradient(90deg,transparent,var(--cyan),transparent);box-shadow:0 0 12px var(--cyan)}
+.tile svg{width:44px;height:44px;stroke:var(--blue);fill:none;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 0 6px rgba(95,212,255,.5))}
+.tile p{font-size:15.5px;margin:0;color:var(--mut)}
+.svc .ph.big{grid-column:span 7;min-height:320px}.svc .ph.mid{grid-column:span 5;min-height:320px}
+/* conditions */
+.conds{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(24px,5vw,72px);align-items:center}
+.clist{list-style:none;padding:0;margin:8px 0 0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:36px;border-top:1px solid color-mix(in srgb,var(--ink) 18%,transparent)}
+.clist li{padding:16px 0;border-bottom:1px solid color-mix(in srgb,var(--ink) 18%,transparent);font-size:17px;font-weight:500;color:var(--ink)}
+@media(max-width:600px){.clist{grid-template-columns:minmax(0,1fr)}}
+.note{font-size:13px;color:var(--mut);margin-top:16px}
+.conds .ph{min-height:360px}
+/* about */
+.about .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:center}
+.gal{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:14px}
+.gal img{width:100%;height:100%;object-fit:cover;display:block;border-radius:22px;box-shadow:0 20px 40px -24px rgba(6,26,51,.6)}
+.gal .a{grid-row:span 2;aspect-ratio:3/4.3}
+.gal .b{aspect-ratio:1/1}
+.gal .ph{min-height:0;aspect-ratio:1/1}
+.creds{list-style:none;padding:0;margin:20px 0 28px}
+.creds li{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;padding:13px 0;border-bottom:1px solid var(--line)}
+.creds span{color:var(--mut)}
+.about p{color:var(--mut)}
+/* steps */
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;position:relative}
+.step{position:relative;padding:30px;border-radius:22px;background:var(--surf);border:1px solid var(--line)}
+.step .n{font-size:68px;font-weight:800;line-height:1;color:transparent;-webkit-text-stroke:1.5px var(--blue);margin-bottom:16px}
+.step p{color:var(--mut);font-size:15.5px;margin:0}
+/* contact */
+.contact .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
+.card{background:var(--surf);border:1px solid var(--line);border-radius:22px;padding:clamp(24px,3.5vw,40px)}
+.row{display:flex;gap:14px;padding:16px 0;border-bottom:1px solid var(--line)}
+.row:last-child{border-bottom:0}
+.row svg{flex:none;width:24px;height:24px;stroke:var(--blue);fill:none;stroke-width:1.7;margin-top:3px}
+.row b{display:block;font-size:15px;color:var(--ink)}.row div{color:var(--mut)}
+.side{display:grid;grid-template-rows:minmax(0,1fr) auto;gap:16px}
+.cta{border-radius:22px;padding:28px;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;background:linear-gradient(120deg,#0f4c81,#14649f);box-shadow:inset 0 0 0 1px rgba(95,212,255,.35)}
+.cta h3{margin:0;font-size:22px;color:#fff}
+footer{background:var(--night);color:#8fb0c9;padding:26px max(5vw,16px) 36px;font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;border-top:1px solid rgba(95,212,255,.15);padding-top:22px}
+.rise{opacity:0;transform:translateY(18px);transition:opacity .7s ease,transform .7s ease}.rise.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){.rise{opacity:1;transform:none;transition:none}}
+@media(max-width:980px){.tile{grid-column:span 6}.svc .pic.big,.svc .pic.mid{grid-column:span 12;height:260px}}
+@media(max-width:860px){.hero .wrap,.conds,.about .wrap,.contact .wrap{grid-template-columns:minmax(0,1fr)}.who{max-width:400px;margin-bottom:0}.hero .txt{text-align:left}.icons{grid-template-columns:repeat(2,minmax(0,1fr))}.icons div:nth-child(2){border-right:0}.icons div:nth-child(-n+2){border-bottom:1px solid rgba(95,212,255,.18)}.steps{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.tile{grid-column:span 12}header{background:rgba(6,26,51,.9)}.hero{padding-top:100px}}
+</style>
+</head>
+<body>
+<header id="top"><div class="nav">
+  <a class="logo" href="#inicio"><span><b>Dra. Jhoana Sánchez Ruiz</b><small>Oftalmología · Retina y vítreo</small></span></a>
+  <button class="burger" id="burger" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="menu"><span></span><span></span><span></span></button>
+  <nav aria-label="Secciones" id="menu"><a href="#servicios">Servicios</a><a href="#sobre-mi">Sobre mí</a><a href="#consulta">Tu consulta</a><a href="#ubicacion">Ubicación</a><a class="btn" href="https://www.doctoralia.com.mx/perfil/jhoana-sanchez-ruiz" target="_blank" rel="noopener">Agendar cita</a></nav>
+</div></header>
+
+<main>
+<section class="hero" id="inicio">
+  <svg class="net" viewBox="0 0 1400 800" preserveAspectRatio="none" aria-hidden="true">
+    <g stroke="rgba(95,212,255,.16)" stroke-width="1.2" fill="none"><path d="M-50 210C300 120 700 60 1450 40"/><path d="M-50 640C400 560 900 600 1450 470"/><path d="M-50 760C500 700 1000 760 1450 700"/><path d="M880 -20C820 300 900 560 1100 820"/><path d="M1260 -20C1180 260 1260 560 1420 820"/></g>
+  </svg>
+  <div class="wrap">
+    <div class="who">
+      <div class="blob"><img src="fotos/retrato-pulido.webp" alt="Dra. Jhoana Sánchez Ruiz, oftalmóloga"></div>
+    </div>
+    <div class="txt">
+      <h1 class="name">Dra. Jhoana<em>Sánchez Ruiz</em></h1>
+      <ul class="roles"><li>Oftalmóloga</li><li>Retina y vítreo</li><li>Cirugía oftalmológica</li></ul>
+      <p class="lead">Comprometida con el cuidado de tu salud visual. Mi pasión es ayudarte a preservar uno de los sentidos más valiosos: la vista.</p>
+      <div class="acts">
+        <a class="btn pill" href="https://www.doctoralia.com.mx/perfil/jhoana-sanchez-ruiz" target="_blank" rel="noopener">Agenda tu cita<svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></a>
+        <a class="btn ghost pill" href="tel:+524493451480"><svg viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg>449 345 1480</a>
+      </div>
+    </div>
+  </div>
+  <div class="icons">
+    <div><svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="17"/><circle cx="24" cy="24" r="5"/><path d="M24 19c-4-5-9-6-13-4M24 29c-4 5-9 6-13 4M29 24c5-3 8-8 7-12M29 24c5 3 8 8 7 12"/></svg>Retina y vítreo<small>Alta especialidad</small></div>
+    <div><svg viewBox="0 0 48 48"><path d="M8 40L30 18"/><path d="M30 18l6-6 4 4-6 6z"/><path d="M14 30l4 4"/><circle cx="35" cy="35" r="6"/><path d="M35 32v6M32 35h6"/></svg>Cirugía oftalmológica<small>Retina médica y quirúrgica</small></div>
+    <div><svg viewBox="0 0 48 48"><path d="M10 40V18l14-9 14 9v22"/><path d="M6 40h36M20 40V28h8v12M24 15v6M21 18h6"/></svg>Conde de Valenciana<small>Egresada</small></div>
+    <div><svg viewBox="0 0 48 48"><path d="M24 43s-13-11.5-13-22a13 13 0 0 1 26 0c0 10.5-13 22-13 22z"/><circle cx="24" cy="21" r="5"/></svg>Hospital MAC Norte<small>Aguascalientes</small></div>
+  </div>
+</section>
+
+<section class="band dark" id="servicios"><div class="wrap">
+  <div class="head rise"><div><h2>Áreas de atención</h2></div><p>Cuidado especializado de la parte posterior del ojo, de la consulta a la cirugía.</p></div>
+  <div class="svc">
+    <div class="tile rise"><svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="17"/><circle cx="24" cy="24" r="5"/><path d="M24 19c-4-5-9-6-13-4M24 29c-4 5-9 6-13 4M29 24c5-3 8-8 7-12M29 24c5 3 8 8 7 12"/></svg><h3>Vítreo y retina</h3><p>Diagnóstico y manejo de enfermedades de la retina, el vítreo y la mácula.</p></div>
+    <div class="tile rise"><svg viewBox="0 0 48 48"><path d="M5 24s7-11 19-11 19 11 19 11-7 11-19 11S5 24 5 24z"/><circle cx="24" cy="24" r="6"/><path d="M38 6v8M34 10h8"/></svg><h3>Retina médica y quirúrgica</h3><p>Tratamiento médico o quirúrgico según lo que necesite cada caso.</p></div>
+    <div class="tile rise"><svg viewBox="0 0 48 48"><path d="M8 40L30 18"/><path d="M30 18l6-6 4 4-6 6z"/><path d="M14 30l4 4"/><circle cx="35" cy="35" r="6"/><path d="M35 32v6M32 35h6"/></svg><h3>Cirugía oftalmológica</h3><p>Procedimientos con valoración previa y seguimiento cercano.</p></div>
+    <div class="tile rise"><svg viewBox="0 0 48 48"><path d="M24 5l16 6v12c0 10-7 17-16 20-9-3-16-10-16-20V11z"/><path d="M14 24s4-6 10-6 10 6 10 6-4 6-10 6-10-6-10-6z"/><circle cx="24" cy="24" r="2.5"/></svg><h3>Trauma ocular</h3><p>Atención de lesiones y golpes en el ojo.</p></div>
+    <img class="pic big rise" src="fotos/cirugia.webp" alt="Cirugía oftalmológica en quirófano" loading="lazy">
+    <img class="pic mid rise" src="fotos/cirugia-vertical.webp" alt="Cirugía de retina en primer plano" loading="lazy" style="object-position:50% 55%">
+  </div>
+</div></section>
+
+<section class="band" id="padecimientos"><div class="wrap conds">
+  <div class="rise">
+    
+    <h2>Enfermedades que atiende un especialista en retina</h2>
+    <ul class="clist"><li>Desprendimiento de retina</li><li>Retinopatía diabética</li><li>Degeneración macular</li><li>Agujero macular</li><li>Membrana epirretiniana</li><li>Desprendimiento de vítreo</li><li>Trauma ocular</li></ul>
+  </div>
+  <img class="pic rise conds-pic" src="fotos/ojo-azul.webp" alt="Ojo en primer plano con luz azul" loading="lazy">
+</div></section>
+
+<section class="band about" id="sobre-mi" style="padding-top:0"><div class="wrap">
+  <div class="gal rise">
+    <img class="a" src="fotos/escritorio.webp" alt="Consultorio de la Dra. Jhoana en el Hospital MAC Norte" loading="lazy">
+    <img class="b" src="fotos/equipo.webp" alt="Equipo de exploración oftalmológica" loading="lazy">
+    <img class="pic sq" src="fotos/foroptero.webp" alt="Paciente durante un examen de la vista" loading="lazy" style="object-position:50% 70%">
+  </div>
+  <div class="rise">
+    
+    <h2>Hola, soy la Dra. Jhoana Sánchez Ruiz</h2>
+    <p>Oftalmóloga egresada del Hospital Conde de Valenciana, con alta especialidad en retina, vítreo y enfermedades maculares.</p>
+    <p>Comprometida con el cuidado de tu salud visual. Mi pasión es ayudarte a preservar uno de los sentidos más valiosos: la vista.</p>
+    <ul class="creds">
+      <li>Formación <span>Hospital Conde de Valenciana</span></li>
+      <li>Cédulas profesionales <span>14762262 · 11314653</span></li>
+      <li>Consultorio <span>Hospital MAC Norte</span></li>
+    </ul>
+    <a class="btn solid" href="https://www.doctoralia.com.mx/perfil/jhoana-sanchez-ruiz" target="_blank" rel="noopener">Ver perfil en Doctoralia</a>
+  </div>
+</div></section>
+
+<section class="band" id="consulta" style="padding-top:0"><div class="wrap">
+  <div class="head rise"><div><h2>Así de fácil es atenderte</h2></div></div>
+  <div class="steps">
+    <div class="step rise"><div class="n">01</div><h3>Agenda</h3><p>Reserva en línea en Doctoralia o llama al <span style="white-space:nowrap">449 345 1480</span>.</p></div>
+    <div class="step rise"><div class="n">02</div><h3>Valoración</h3><p>Exploración completa de tus ojos y de la retina para un diagnóstico claro.</p></div>
+    <div class="step rise"><div class="n">03</div><h3>Tratamiento</h3><p>Un plan a tu medida, médico o quirúrgico, con seguimiento cercano.</p></div>
+  </div>
+</div></section>
+
+<section class="band dark" id="opiniones"><div class="wrap">
+  <div class="head rise revhead"><h2>Lo que dicen mis pacientes</h2>
+    <a class="score" href="https://www.doctoralia.com.mx/perfil/jhoana-sanchez-ruiz" target="_blank" rel="noopener"><b>5.0</b><span><i>★★★★★</i>51 opiniones en Doctoralia</span></a></div>
+  <div class="revs">
+    <figure class="rev rise"><div class="stars" aria-label="5 de 5 estrellas">★★★★★</div><blockquote>“Amable y atenta en el trato a sus pacientes, explicando todo lo referente al padecimiento.”</blockquote><figcaption><span class="av">IP</span>I. P.<small>Paciente · Doctoralia</small></figcaption></figure>
+    <figure class="rev rise"><div class="stars" aria-label="5 de 5 estrellas">★★★★★</div><blockquote>“Excelente servicio operatorio y postoperatorio, trato digno, amabilidad, empatía.”</blockquote><figcaption><span class="av">VB</span>Verónica Bisteni<small>Paciente · Doctoralia</small></figcaption></figure>
+    <figure class="rev rise"><div class="stars" aria-label="5 de 5 estrellas">★★★★★</div><blockquote>“La Dra. Jhoana revisó a mi hija de 11 años, le explicó el procedimiento y fue muy amable con ella. A nosotros nos resolvió las dudas de forma clara y sencilla. Muy profesional. Puntual.”</blockquote><figcaption><span class="av">CP</span>C. P. L.<small>Paciente · Doctoralia</small></figcaption></figure>
+    <figure class="rev rise"><div class="stars" aria-label="5 de 5 estrellas">★★★★★</div><blockquote>“Todo excelente: el tiempo, la atención y una explicación precisa.”</blockquote><figcaption><span class="av">MM</span>Martha M.<small>Paciente · Doctoralia</small></figcaption></figure>
+    <figure class="rev rise"><div class="stars" aria-label="5 de 5 estrellas">★★★★★</div><blockquote>“Excelente atención. Muy puntual. Muy satisfecha con la consulta.”</blockquote><figcaption><span class="av">AC</span>Ana Cordero<small>Paciente · Doctoralia</small></figcaption></figure>
+    <figure class="rev rise"><div class="stars" aria-label="5 de 5 estrellas">★★★★★</div><blockquote>“Excelente atención y muy buenas instalaciones. Además, brinda una explicación fácil de entender.”</blockquote><figcaption><span class="av">TG</span>T. G.<small>Paciente · Doctoralia</small></figcaption></figure>
+  </div>
+</div></section>
+
+<section class="band contact" id="ubicacion"><div class="wrap">
+  <div class="card rise">
+    
+    <h2>Te esperamos en el Hospital MAC Norte</h2>
+    <div class="row"><svg viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-12a7 7 0 0 1 14 0c0 5.8-7 12-7 12z"/><circle cx="12" cy="9" r="2.5"/></svg><div><b>Dirección</b>Blvd. Luis Donaldo Colosio Murrieta 106, Lomas del Campestre II / Jardines de la Concepción II, 20119 Aguascalientes, Ags. · <a href="https://www.google.com/maps/search/?api=1&query=Hospital+MAC+Norte+Blvd.+Luis+Donaldo+Colosio+Murrieta+106+Aguascalientes" target="_blank" rel="noopener" style="color:var(--blue)">Ver en Google Maps</a></div></div>
+    <div class="row"><svg viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg><div><b>Teléfono</b><a href="tel:+524493451480" style="white-space:nowrap">449 345 1480</a></div></div>
+    <div class="row"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><div><b>Citas en línea</b><a href="https://www.doctoralia.com.mx/perfil/jhoana-sanchez-ruiz" target="_blank" rel="noopener">doctoralia.com.mx/perfil/jhoana-sanchez-ruiz</a></div></div>
+  </div>
+  <div class="side">
+    <img class="pic rise side-pic" src="fotos/ojos-pareja.webp" alt="Miradas de pacientes adultos" loading="lazy" style="object-position:50% 40%">
+    <div class="cta rise"><h3>Agenda tu valoración</h3><a class="btn" href="https://www.doctoralia.com.mx/perfil/jhoana-sanchez-ruiz" target="_blank" rel="noopener">Agendar ahora</a></div>
+  </div>
+</div></section>
+</main>
+
+<footer><div class="wrap"><span>© 2026 Dra. Jhoana Sánchez Ruiz · Oftalmología, retina y vítreo</span><span>Cédulas profesionales 14762262 · 11314653</span></div></footer>
+<script>
+{
+const hdr=document.getElementById('top');
+const bg=document.getElementById('burger');
+const setOpen=o=>{hdr.classList.toggle('open',o);bg.setAttribute('aria-expanded',o);bg.setAttribute('aria-label',o?'Cerrar menú':'Abrir menú')};
+bg.addEventListener('click',()=>setOpen(!hdr.classList.contains('open')));
+document.querySelectorAll('#menu a').forEach(a=>a.addEventListener('click',()=>setOpen(false)));
+document.addEventListener('keydown',e=>{if(e.key==='Escape')setOpen(false)});
+
+const onScroll=()=>hdr.classList.toggle('solid',window.scrollY>40);
+window.addEventListener('scroll',onScroll,{passive:true});onScroll();
+const els=document.querySelectorAll('.rise');
+if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.1});els.forEach(el=>io.observe(el))}else els.forEach(el=>el.classList.add('in'));
+}
+</script>
+</body>
+</html>
